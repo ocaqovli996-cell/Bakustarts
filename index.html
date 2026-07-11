@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baku Starts MFC - Qeydiyyat</title>
+    <style>
+        /* Peşəkar İdman Dizaynı - Sarı/Qızılı və Qara tonlar */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0b0b;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle, rgba(26,26,26,0.8) 0%, rgba(11,11,11,1) 100%);
+        }
+
+        .container {
+            background-color: #141414;
+            border: 2px solid #ffcc00;
+            border-radius: 15px;
+            padding: 35px;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0px 0px 25px rgba(255, 204, 0, 0.25);
+            box-sizing: border-box;
+            margin: 30px 20px;
+            text-align: center;
+        }
+
+        /* Klub Loqosunun Dizaynı */
+        .club-logo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid #ffcc00;
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0px 0px 15px rgba(255, 204, 0, 0.4);
+        }
+
+        h1 {
+            color: #ffcc00;
+            font-size: 30px;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 0px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        /* Yan-yana gələn kiçik xanalar */
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffcc00;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #2a2a2a;
+            border-radius: 6px;
+            background-color: #1f1f1f;
+            color: #ffffff;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #ffcc00;
+            background-color: #252525;
+            box-shadow: 0 0 8px rgba(255, 204, 0, 0.2);
+        }
+
+        /* Status / Bildiriş Mesajı */
+        .status-msg {
+            display: none;
+            background-color: #222;
+            border-left: 4px solid #ffcc00;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #ffcc00;
+            text-align: left;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #ffcc00;
+            color: #000000;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            background-color: #e6b800;
+            box-shadow: 0 6px 12px rgba(255, 204, 0, 0.2);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        select option {
+            background-color: #141414;
+            color: #ffffff;
+        }
+
+        /* Instagram və Alt Hissə */
+        .footer {
+            margin-top: 35px;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 20px;
+        }
+
+        .insta-btn {
+            display: inline-flex;
+            align-items: center;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            background: #222;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid #333;
+        }
+
+        .insta-btn:hover {
+            color: #ffcc00;
+            border-color: #ffcc00;
+        }
+
+        .insta-icon {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Göndərdiyiniz loqo birbaşa internet linki olaraq əlavə edildi -->
+    <img src="https://i.ibb.co/3Y8m0W3/bakustars-logo.jpg" alt="Baku Starts MFC Loqo" class="club-logo" onerror="this.src='logo.jpg';">
+    
+    <h1>Baku Starts MFC</h1>
+    <div class="subtitle">Sən də üzvü ola bilərsən!</div>
+
+    <!-- Bildiriş qutusu -->
+    <div class="status-msg" id="statusBox">
+        ⏳ Məlumatlarınız hazırlanır... WhatsApp-a yönləndirilirsiniz, lütfən açılan çatda mesajı göndərin.
+    </div>
+
+    <!-- Qeydiyyat Forması -->
+    <form id="registrationForm" onsubmit="sendToWhatsApp(event)">
+        
+        <div class="form-group">
+            <label for="fullname">Ad və Soyad:</label>
+            <input type="text" id="fullname" placeholder="Məs: Əli Əliyev" required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="phone">Əlaqə Nömrəsi:</label>
+                <input type="tel" id="phone" placeholder="Məs: 0513292802" required>
+            </div>
+            <div class="form-group">
+                <label for="age">Yaş:</label>
+                <input type="number" id="age" placeholder="Yaşınız" min="5" max="60" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="height">Boy (sm):</label>
+                <input type="number" id="height" placeholder="Məs: 175" required>
+            </div>
+            <div class="form-group">
+                <label for="weight">Çəki (kq):</label>
+                <input type="number" id="weight" placeholder="Məs: 65" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="position">Mövqe (Pozisiya):</label>
+                <select id="position" required>
+                    <option value="" disabled selected>Seçin</option>
+                    <option value="Qapıçı">Qapıçı 🧤</option>
+                    <option value="Müdafiəçi">Müdafiəçi 🛡️</option>
+                    <option value="Yarımmüdafiəçi">Yarımmüdafiəçi ⚙️</option>
+                    <option value="Hücumçu">Hücumçu ⚡</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="foot">Güclü Ayaq:</label>
+                <select id="foot" required>
+                    <option value="" disabled selected>Seçin</option>
+                    <option value="Sağ">Sağ</option>
+                    <option value="Sol">Sol</option>
+                    <option value="Hər ikisi">Hər ikisi</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="jersey">Forma Ölçüsü (Razmer):</label>
+            <select id="jersey" required>
+                <option value="" disabled selected>Forma ölçüsünü seçin</option>
+                <option value="S">S (Kiçik)</option>
+                <option value="M">M (Orta)</option>
+                <option value="L">L (Böyük)</option>
+                <option value="XL">XL (Çox Böyük)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="experience">Futbol Təcrübəsi / Əlavə qeydlər:</label>
+            <textarea id="experience" rows="3" placeholder="Keçmiş klublarınız və ya özünüz haqqında əlavə məlumat..."></textarea>
+        </div>
+
+        <button type="submit">Qeydiyyatı Tamamla</button>
+    </form>
+
+    <!-- Sosial Media Hissəsi -->
+    <div class="footer">
+        <a href="https://www.instagram.com/bakustarsmfc2025?igsh=MndheWV0YTU2eWN5" target="_blank" class="insta-btn">
+            <span class="insta-icon">📸</span> Bizim Instagram
+        </a>
+    </div>
+</div>
+
+<script>
+    function sendToWhatsApp(event) {
+        event.preventDefault();
+
+        const statusBox = document.getElementById('statusBox');
+        statusBox.style.display = 'block';
+
+        // Sizin WhatsApp nömrəniz
+        const myWhatsAppNumber = "994513292802"; 
+
+        // Form dataları
+        const fullname = document.getElementById('fullname').value;
+        const phone = document.getElementById('phone').value;
+        const age = document.getElementById('age').value;
+        const height = document.getElementById('height').value;
+        const weight = document.getElementById('weight').value;
+        const position = document.getElementById('position').value;
+        const foot = document.getElementById('foot').value;
+        const jersey = document.getElementById('jersey').value;
+        const experience = document.getElementById('experience').value || "Qeyd edilməyib";
+
+        // WP mesaj formatı
+        const message = `🌟 *BAKU STARTS MFC - YENİ QEYDİYYAT* 🌟\n\n` +
+                        `👤 *Ad Soyad:* ${fullname}\n` +
+                        `📞 *Əlaqə:* ${phone}\n` +
+                        `🎂 *Yaş:* ${age}\n\n` +
+                        `📊 *FİZİKİ GÖSTƏRİCİLƏR:*\n` +
+                        `📏 *Boy:* ${height} sm\n` +
+                        `⚖️ *Çəki:* ${weight} kq\n` +
+                        `👕 *Forma Ölçüsü:* ${jersey}\n\n` +
+                        `⚽ *OYUNÇU MƏLUMATLARI:*\n` +
+                        `🏃‍♂️ *Mövqe:* ${position}\n` +
+                        `🦶 *Güclü Ayaq:* ${foot}\n` +
+                        `📝 *Təcrübə:* ${experience}`;
+
+        const whatsappURL = `https://wa.me/${myWhatsAppNumber}?text=${encodeURIComponent(message)}`;
+
+        setTimeout(() => {
+            window.open(whatsappURL, '_blank');
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baku Starts MFC - Qeydiyyat</title>
+    <style>
+        /* Peşəkar İdman Dizaynı - Sarı/Qızılı və Qara tonlar */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0b0b;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle, rgba(26,26,26,0.8) 0%, rgba(11,11,11,1) 100%);
+        }
+
+        .container {
+            background-color: #141414;
+            border: 2px solid #ffcc00;
+            border-radius: 15px;
+            padding: 35px;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0px 0px 25px rgba(255, 204, 0, 0.25);
+            box-sizing: border-box;
+            margin: 30px 20px;
+            text-align: center;
+        }
+
+        /* Klub Loqosunun Dizaynı */
+        .club-logo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid #ffcc00;
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0px 0px 15px rgba(255, 204, 0, 0.4);
+        }
+
+        h1 {
+            color: #ffcc00;
+            font-size: 30px;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 0px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        /* Yan-yana gələn kiçik xanalar */
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffcc00;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #2a2a2a;
+            border-radius: 6px;
+            background-color: #1f1f1f;
+            color: #ffffff;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #ffcc00;
+            background-color: #252525;
+            box-shadow: 0 0 8px rgba(255, 204, 0, 0.2);
+        }
+
+        /* Status / Bildiriş Mesajı */
+        .status-msg {
+            display: none;
+            background-color: #222;
+            border-left: 4px solid #ffcc00;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #ffcc00;
+            text-align: left;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #ffcc00;
+            color: #000000;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            background-color: #e6b800;
+            box-shadow: 0 6px 12px rgba(255, 204, 0, 0.2);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        select option {
+            background-color: #141414;
+            color: #ffffff;
+        }
+
+        /* Instagram və Alt Hissə */
+        .footer {
+            margin-top: 35px;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 20px;
+        }
+
+        .insta-btn {
+            display: inline-flex;
+            align-items: center;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            background: #222;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid #333;
+        }
+
+        .insta-btn:hover {
